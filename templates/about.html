@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>About - Employee Performance Prediction</title>
+    <style>
+        /* Modern font */
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #4f46e5, #3b82f6, #06b6d4);
+            background-size: 400% 400%;
+            animation: gradientBG 12s ease infinite;
+            color: #2d3748;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Gradient background animation */
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Card container (glass effect) */
+        .card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-radius: 16px;
+            padding: 40px 30px;
+            max-width: 700px;
+            width: 90%;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+            color: #fff;
+            text-align: center;
+            animation: fadeIn 0.8s ease-in-out forwards;
+        }
+
+        h1 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        p {
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+
+        nav {
+            margin-top: 25px;
+        }
+
+        nav a {
+            display: inline-block;
+            margin: 0 12px;
+            padding: 10px 18px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.2);
+            color: #fff;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        nav a:hover {
+            background: rgba(255, 255, 255, 0.4);
+            transform: translateY(-2px);
+        }
+
+        /* Fade-in animation */
+        @keyframes fadeIn {
+            0% { opacity: 0; transform: translateY(20px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Responsive font */
+        @media (max-width: 600px) {
+            h1 { font-size: 1.5rem; }
+            p { font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>About This Project</h1>
+        <p>
+            The <strong>Employee Performance Prediction</strong> system leverages
+            advanced machine learning algorithms to predict employee productivity levels
+            by analyzing various workplace and operational parameters such as
+            quarter, department, team composition, and working conditions.
+        </p>
+        <p>
+            By using historical production data, we empower managers with
+            data-driven insights, enabling them to make informed decisions, optimize workforce allocation,
+            and boost overall productivity.
+        </p>
+        <nav>
+            <a href="/">🏠 Home</a>
+            <a href="/predict">📈 Predict Performance</a>
+        </nav>
+    </div>
+</body>
+</html>

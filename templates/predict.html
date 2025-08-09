@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Predict Performance</title>
+    <style>
+        /* Import modern font */
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+        /* Full page bright gradient background */
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 40px 20px;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #f6d365, #fda085, #fbc1cc);
+            background-size: 400% 400%;
+            animation: gradientBG 12s ease infinite;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: #1e293b;
+        }
+
+        /* Animate background gradient */
+        @keyframes gradientBG {
+            0% {background-position: 0% 50%;}
+            50% {background-position: 100% 50%;}
+            100% {background-position: 0% 50%;}
+        }
+
+        /* Page title styling */
+        h1 {
+            margin-bottom: 30px;
+            color: #2563eb;
+            font-weight: 700;
+            font-size: 2.2rem;
+            text-shadow: 1px 1px 6px #ffffffaa;
+            user-select: none;
+        }
+
+        /* Glassmorphism form container */
+        form {
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            padding: 35px 50px;
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+            max-width: 500px;
+            width: 100%;
+            transition: box-shadow 0.3s ease;
+        }
+        form:hover {
+            box-shadow: 0 12px 40px rgba(37, 99, 235, 0.5);
+        }
+
+        /* Label styling */
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 6px;
+            margin-top: 20px;
+            color: #1e293bdd;
+            user-select: none;
+        }
+
+        /* Inputs styling */
+        input[type="number"] {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 6px;
+            border: 2px solid #cbd5e1;
+            font-size: 1rem;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        input[type="number"]:focus {
+            outline: none;
+            border-color: #2563eb;
+            box-shadow: 0 0 8px rgba(37, 99, 235, 0.8);
+            background-color: #f0f9ff;
+        }
+
+        /* Submit button styling */
+        button {
+            margin-top: 30px;
+            width: 100%;
+            padding: 14px 0;
+            background: linear-gradient(90deg, #2563eb, #3b82f6);
+            border: none;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: white;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.7);
+            transition: background 0.4s ease, transform 0.2s ease;
+            user-select: none;
+        }
+        button:hover {
+            background: linear-gradient(90deg, #3b82f6, #2563eb);
+            transform: translateY(-3px);
+        }
+        button:active {
+            transform: translateY(-1px);
+        }
+
+        /* Navigation links container */
+        nav {
+            margin-top: 35px;
+            font-size: 1rem;
+            user-select: none;
+        }
+        nav a {
+            margin: 0 18px;
+            text-decoration: none;
+            color: #2563eb;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+        nav a:hover {
+            color: #1d4ed8;
+            text-decoration: underline;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 600px) {
+            form {
+                padding: 30px 25px;
+                max-width: 100%;
+            }
+            h1 {
+                font-size: 1.8rem;
+                margin-bottom: 25px;
+            }
+            nav a {
+                margin: 0 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>Predict Employee Productivity</h1>
+
+    <form action="/pred" method="POST">
+        <label>Quarter:
+            <input type="number" name="quarter" min="1" max="4" required>
+        </label>
+
+        <label>Department (numeric code):
+            <input type="number" name="department" required>
+        </label>
+
+        <label>Day:
+            <input type="number" name="day" min="1" max="31" required>
+        </label>
+
+        <label>Team:
+            <input type="number" name="team" required>
+        </label>
+
+        <label>Targeted Productivity:
+            <input type="number" step="any" name="targeted_productivity" required>
+        </label>
+
+        <label>SMV (Standard Minute Value):
+            <input type="number" step="any" name="smv" required>
+        </label>
+
+        <label>Over Time (hours):
+            <input type="number" name="over_time" required>
+        </label>
+
+        <label>Incentive:
+            <input type="number" name="incentive" required>
+        </label>
+
+        <label>Idle Time (minutes):
+            <input type="number" step="any" name="idle_time" required>
+        </label>
+
+        <label>Idle Men (number of men idle):
+            <input type="number" name="idle_men" required>
+        </label>
+
+        <label>No. of Style Changes:
+            <input type="number" name="no_of_style_change" required>
+        </label>
+
+        <label>No. of Workers:
+            <input type="number" step="any" name="no_of_workers" required>
+        </label>
+
+        <label>Month (numeric):
+            <input type="number" name="month" min="1" max="12" required>
+        </label>
+
+        <button type="submit">Predict</button>
+    </form>
+
+    <nav>
+        <a href="/">Home</a> |
+        <a href="/about">About</a>
+    </nav>
+</body>
+</html>
